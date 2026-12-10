@@ -1,0 +1,246 @@
+% Programme de l'accueil : compiler deux fois avec pdfLaTeX
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,array,graphicx,eso-pic,fancyhdr,lastpage}
+\usepackage[table]{xcolor}
+\usepackage[margin=10mm,bottom=15mm,footskip=8mm]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- Réglages modifiables ----------
+\definecolor{bande}{HTML}{F6E2DA}
+\definecolor{rouge}{HTML}{A12C3A}
+\definecolor{bleu}{HTML}{34487E}
+\newcommand{\assemblee}{KARA Est}
+\newcommand{\filigrane}{JW}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parindent}{0pt}
+
+% ---------- Filigrane et pied de page ----------
+\AddToShipoutPictureBG{\AtPageCenter{\makebox[0pt]{\rotatebox[origin=c]{30}{%
+  \color{black!10}\fontsize{220}{240}\selectfont\bfseries\filigrane}}}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Assemblée de \assemblee}
+\fancyfoot[C]{\footnotesize Édité le 10/12/2026}
+\fancyfoot[R]{\footnotesize Page \thepage/\pageref{LastPage}}
+
+% ---------- Mise en forme des mois ----------
+% \ligne{date}{premier frère}{second frère}
+\newcommand{\ligne}[3]{#1 & #2 \,\&\, #3 \\ \hline}
+\newenvironment{jours}{%
+  \begin{tabular}{|c|p{\dimexpr\linewidth-12mm-4\tabcolsep-3\arrayrulewidth}|}
+  \hline
+  \rowcolor{bande}\makebox[12mm]{\bfseries Date} & \bfseries Nom et Prénoms \\ \hline
+}{\end{tabular}}
+% \mois{titre}{lignes du jeudi}{lignes du samedi}
+\newcommand{\mois}[3]{%
+  \begin{minipage}{\linewidth}
+    {\color{bleu}\bfseries #1}\par\nointerlineskip\vspace{1mm}
+    {\color{rouge}\hrule height 1pt}\vspace{1.5mm}
+    \begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+      \begin{jours}
+#2
+      \end{jours}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+      \begin{jours}
+#3
+      \end{jours}
+    \end{minipage}
+  \end{minipage}\par\vspace{4mm}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{bleu} PROGRAMME DU DÉROULEMENT DE L'ACCUEIL}\par\medskip
+  {\large\bfseries Assemblée de \assemblee}\par\smallskip
+  Janvier 2027 -- Décembre 2027
+\end{center}
+\footnotesize
+
+\mois{JANVIER 2027}{%
+  \ligne{07/01}{MESSOHOU Bienvenu}{WOLTER Laurent}
+  \ligne{14/01}{YAOUVI Komi}{LABODJA Tchapo}
+  \ligne{21/01}{WOURO Alouadjou Matthieu}{DZOBE Komi Léopold}
+  \ligne{28/01}{DJAFALO John}{HOGNAGLO Kokou Jean}
+}{%
+  \ligne{02/01}{AFAKALEBA Ayira}{SEDO Kouamivi Médard}
+  \ligne{09/01}{KONDI Kpanté Daniel}{KPADEY Komlan Laurent}
+  \ligne{16/01}{YAKANOU Godwin}{ADANLETE ADJANOH Assiongbon Gérard}
+  \ligne{23/01}{SOFON Dosse Serge}{MEREZA Badawassou Serge}
+  \ligne{30/01}{HOGNAGLO Obed}{SIMWAÏ Bawou-mondom}
+}
+
+\mois{FÉVRIER 2027}{%
+  \ligne{04/02}{SEDO Kouamivi Médard}{KONDI Kpanté Daniel}
+  \ligne{11/02}{AFAKALEBA Ayira}{KPADEY Komlan Laurent}
+  \ligne{18/02}{YAKANOU Godwin}{MEREZA Badawassou Serge}
+  \ligne{25/02}{ADANLETE ADJANOH Assiongbon Gérard}{SOFON Dosse Serge}
+}{%
+  \ligne{06/02}{MESSOHOU Bienvenu}{YAOUVI Komi}
+  \ligne{13/02}{WOLTER Laurent}{LABODJA Tchapo}
+  \ligne{20/02}{WOURO Alouadjou Matthieu}{DJAFALO John}
+  \ligne{27/02}{DZOBE Komi Léopold}{HOGNAGLO Kokou Jean}
+}
+
+\mois{MARS 2027}{%
+  \ligne{04/03}{SIMWAÏ Bawou-mondom}{HOGNAGLO Obed}
+  \ligne{11/03}{SEDO Kouamivi Médard}{MESSOHOU Bienvenu}
+  \ligne{18/03}{KPADEY Komlan Laurent}{LABODJA Tchapo}
+  \ligne{25/03}{ADANLETE ADJANOH Assiongbon Gérard}{DZOBE Komi Léopold}
+}{%
+  \ligne{06/03}{KONDI Kpanté Daniel}{YAOUVI Komi}
+  \ligne{13/03}{AFAKALEBA Ayira}{WOLTER Laurent}
+  \ligne{20/03}{YAKANOU Godwin}{WOURO Alouadjou Matthieu}
+  \ligne{27/03}{DJAFALO John}{MEREZA Badawassou Serge}
+}
+
+\mois{AVRIL 2027}{%
+  \ligne{01/04}{SOFON Dosse Serge}{HOGNAGLO Kokou Jean}
+  \ligne{08/04}{KONDI Kpanté Daniel}{WOLTER Laurent}
+  \ligne{15/04}{AFAKALEBA Ayira}{YAOUVI Komi}
+  \ligne{22/04}{WOURO Alouadjou Matthieu}{MEREZA Badawassou Serge}
+  \ligne{29/04}{YAKANOU Godwin}{HOGNAGLO Kokou Jean}
+}{%
+  \ligne{03/04}{SIMWAÏ Bawou-mondom}{HOGNAGLO Obed}
+  \ligne{10/04}{SEDO Kouamivi Médard}{KPADEY Komlan Laurent}
+  \ligne{17/04}{MESSOHOU Bienvenu}{LABODJA Tchapo}
+  \ligne{24/04}{ADANLETE ADJANOH Assiongbon Gérard}{DZOBE Komi Léopold}
+}
+
+\clearpage
+\mois{MAI 2027}{%
+  \ligne{06/05}{SIMWAÏ Bawou-mondom}{HOGNAGLO Obed}
+  \ligne{13/05}{SEDO Kouamivi Médard}{WOLTER Laurent}
+  \ligne{20/05}{MESSOHOU Bienvenu}{KPADEY Komlan Laurent}
+  \ligne{27/05}{DZOBE Komi Léopold}{MEREZA Badawassou Serge}
+}{%
+  \ligne{01/05}{SOFON Dosse Serge}{DJAFALO John}
+  \ligne{08/05}{HOGNAGLO Kokou Jean}{KONDI Kpanté Daniel}
+  \ligne{15/05}{AFAKALEBA Ayira}{LABODJA Tchapo}
+  \ligne{22/05}{YAOUVI Komi}{WOURO Alouadjou Matthieu}
+  \ligne{29/05}{ADANLETE ADJANOH Assiongbon Gérard}{YAKANOU Godwin}
+}
+
+\mois{JUIN 2027}{%
+  \ligne{03/06}{DJAFALO John}{SIMWAÏ Bawou-mondom}
+  \ligne{10/06}{KONDI Kpanté Daniel}{LABODJA Tchapo}
+  \ligne{17/06}{AFAKALEBA Ayira}{WOURO Alouadjou Matthieu}
+  \ligne{24/06}{YAOUVI Komi}{YAKANOU Godwin}
+}{%
+  \ligne{05/06}{SOFON Dosse Serge}{HOGNAGLO Obed}
+  \ligne{12/06}{SEDO Kouamivi Médard}{DZOBE Komi Léopold}
+  \ligne{19/06}{MESSOHOU Bienvenu}{MEREZA Badawassou Serge}
+  \ligne{26/06}{WOLTER Laurent}{KPADEY Komlan Laurent}
+}
+
+\mois{JUILLET 2027}{%
+  \ligne{01/07}{ADANLETE ADJANOH Assiongbon Gérard}{DJAFALO John}
+  \ligne{08/07}{HOGNAGLO Obed}{SOFON Dosse Serge}
+  \ligne{15/07}{SEDO Kouamivi Médard}{YAOUVI Komi}
+  \ligne{22/07}{MESSOHOU Bienvenu}{KPADEY Komlan Laurent}
+  \ligne{29/07}{LABODJA Tchapo}{YAKANOU Godwin}
+}{%
+  \ligne{03/07}{SIMWAÏ Bawou-mondom}{HOGNAGLO Kokou Jean}
+  \ligne{10/07}{KONDI Kpanté Daniel}{WOURO Alouadjou Matthieu}
+  \ligne{17/07}{AFAKALEBA Ayira}{MEREZA Badawassou Serge}
+  \ligne{24/07}{WOLTER Laurent}{DZOBE Komi Léopold}
+  \ligne{31/07}{ADANLETE ADJANOH Assiongbon Gérard}{SIMWAÏ Bawou-mondom}
+}
+
+\mois{AOÛT 2027}{%
+  \ligne{05/08}{DJAFALO John}{HOGNAGLO Kokou Jean}
+  \ligne{12/08}{KONDI Kpanté Daniel}{ADANLETE ADJANOH Assiongbon Gérard}
+  \ligne{19/08}{AFAKALEBA Ayira}{WOLTER Laurent}
+  \ligne{26/08}{WOURO Alouadjou Matthieu}{SIMWAÏ Bawou-mondom}
+}{%
+  \ligne{07/08}{SOFON Dosse Serge}{HOGNAGLO Obed}
+  \ligne{14/08}{SEDO Kouamivi Médard}{LABODJA Tchapo}
+  \ligne{21/08}{MESSOHOU Bienvenu}{YAOUVI Komi}
+  \ligne{28/08}{KPADEY Komlan Laurent}{YAKANOU Godwin}
+}
+
+\clearpage
+\mois{SEPTEMBRE 2027}{%
+  \ligne{02/09}{DZOBE Komi Léopold}{MEREZA Badawassou Serge}
+  \ligne{09/09}{HOGNAGLO Obed}{SOFON Dosse Serge}
+  \ligne{16/09}{AFAKALEBA Ayira}{ADANLETE ADJANOH Assiongbon Gérard}
+  \ligne{23/09}{WOLTER Laurent}{YAOUVI Komi}
+  \ligne{30/09}{LABODJA Tchapo}{YAKANOU Godwin}
+}{%
+  \ligne{04/09}{DJAFALO John}{HOGNAGLO Kokou Jean}
+  \ligne{11/09}{KONDI Kpanté Daniel}{SEDO Kouamivi Médard}
+  \ligne{18/09}{MESSOHOU Bienvenu}{WOURO Alouadjou Matthieu}
+  \ligne{25/09}{KPADEY Komlan Laurent}{SIMWAÏ Bawou-mondom}
+}
+
+\mois{OCTOBRE 2027}{%
+  \ligne{07/10}{DJAFALO John}{MEREZA Badawassou Serge}
+  \ligne{14/10}{SEDO Kouamivi Médard}{WOURO Alouadjou Matthieu}
+  \ligne{21/10}{KONDI Kpanté Daniel}{KPADEY Komlan Laurent}
+  \ligne{28/10}{MESSOHOU Bienvenu}{LABODJA Tchapo}
+}{%
+  \ligne{02/10}{DZOBE Komi Léopold}{HOGNAGLO Kokou Jean}
+  \ligne{09/10}{HOGNAGLO Obed}{SOFON Dosse Serge}
+  \ligne{16/10}{AFAKALEBA Ayira}{YAOUVI Komi}
+  \ligne{23/10}{WOLTER Laurent}{ADANLETE ADJANOH Assiongbon Gérard}
+  \ligne{30/10}{YAKANOU Godwin}{MEREZA Badawassou Serge}
+}
+
+\mois{NOVEMBRE 2027}{%
+  \ligne{04/11}{DZOBE Komi Léopold}{HOGNAGLO Kokou Jean}
+  \ligne{11/11}{SIMWAÏ Bawou-mondom}{SOFON Dosse Serge}
+  \ligne{18/11}{SEDO Kouamivi Médard}{ADANLETE ADJANOH Assiongbon Gérard}
+  \ligne{25/11}{KONDI Kpanté Daniel}{MEREZA Badawassou Serge}
+}{%
+  \ligne{06/11}{DJAFALO John}{HOGNAGLO Obed}
+  \ligne{13/11}{LABODJA Tchapo}{WOURO Alouadjou Matthieu}
+  \ligne{20/11}{AFAKALEBA Ayira}{KPADEY Komlan Laurent}
+  \ligne{27/11}{MESSOHOU Bienvenu}{WOLTER Laurent}
+}
+
+\mois{DÉCEMBRE 2027}{%
+  \ligne{02/12}{HOGNAGLO Obed}{YAOUVI Komi}
+  \ligne{09/12}{DZOBE Komi Léopold}{DJAFALO John}
+  \ligne{16/12}{AFAKALEBA Ayira}{WOURO Alouadjou Matthieu}
+  \ligne{23/12}{MESSOHOU Bienvenu}{KPADEY Komlan Laurent}
+  \ligne{30/12}{WOLTER Laurent}{ADANLETE ADJANOH Assiongbon Gérard}
+}{%
+  \ligne{04/12}{YAKANOU Godwin}{HOGNAGLO Kokou Jean}
+  \ligne{11/12}{SIMWAÏ Bawou-mondom}{SOFON Dosse Serge}
+  \ligne{18/12}{SEDO Kouamivi Médard}{MEREZA Badawassou Serge}
+  \ligne{25/12}{KONDI Kpanté Daniel}{LABODJA Tchapo}
+}
+
+
+\clearpage
+\begin{center}
+  {\large\bfseries\color{bleu} Répartition des passages par mois}\par\medskip
+  \footnotesize
+\begin{tabular}{|l|*{12}{c|}c|}
+\hline
+\rowcolor{bande}\textbf{Frère} & Janv. & Févr. & Mars. & Avri. & Mai. & Juin. & Juil. & Août. & Sept. & Octo. & Nove. & Déce. & \textbf{Total}\\ \hline
+ADANLETE ADJANOH Assiongbon Gérard & 1 & 1 & 1 & 1 & 1 & 0 & 2 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+HOGNAGLO Kokou Jean & 1 & 1 & 0 & 2 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{11} \\ \hline
+KPADEY Komlan Laurent & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+LABODJA Tchapo & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+MEREZA Badawassou Serge & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 2 & 1 & 1 & \textbf{12} \\ \hline
+SEDO Kouamivi Médard & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+WOLTER Laurent & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+WOURO Alouadjou Matthieu & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+YAOUVI Komi & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & \textbf{11} \\ \hline
+AFAKALEBA Ayira & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+DZOBE Komi Léopold & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & \textbf{11} \\ \hline
+HOGNAGLO Obed & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{11} \\ \hline
+KONDI Kpanté Daniel & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+MESSOHOU Bienvenu & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{12} \\ \hline
+SIMWAÏ Bawou-mondom & 1 & 0 & 1 & 1 & 1 & 1 & 2 & 1 & 1 & 0 & 1 & 1 & \textbf{11} \\ \hline
+SOFON Dosse Serge & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{11} \\ \hline
+DJAFALO John & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & \textbf{11} \\ \hline
+YAKANOU Godwin & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & \textbf{11} \\ \hline
+\end{tabular}
+\end{center}
+\end{document}

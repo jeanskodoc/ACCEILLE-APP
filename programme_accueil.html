@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programme du déroulement de l’accueil</title>
+<style>
+:root{color-scheme:light;--bg:#eef0f5;--paper:#fff;--ink:#1d2233;--line:#b9bdc9;--navy:#34487e;--red:#a12c3a;--green:#356f31;--band:#f6e2da}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171f;--paper:#1d212c;--ink:#e8eaf2;--line:#454b5e;--navy:#a9bbf0;--red:#f09aa4;--green:#9bd394;--band:#35282b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Cambria,Georgia,serif}
+main{max-width:1000px;margin:auto;padding:12px}
+h1{color:var(--navy);text-align:center;font:800 clamp(19px,4vw,30px)/1.2 Arial,sans-serif;text-transform:uppercase}
+section,details{background:var(--paper);border:1px solid var(--line);padding:10px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:bold;color:var(--navy)}
+input,select,button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:5px 7px;max-width:100%}
+button{cursor:pointer}button.go{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid var(--line);padding:3px 5px;text-align:left}
+th{color:var(--green)}
+caption{background:var(--band);color:var(--red);font-weight:bold;padding:4px;border:1px solid var(--line);border-bottom:0}
+.mois{margin-bottom:14px;break-inside:avoid}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+td select{border:0;padding:1px;width:48%;background:var(--paper);appearance:none}
+.d{font-weight:bold;width:52px}
+body::after{content:"JW";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font:800 min(45vw,330px) Arial,sans-serif;color:var(--ink);opacity:.08;pointer-events:none;z-index:9}
+@media screen{.off{display:none!important}}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}nav button[aria-selected=true]{background:var(--navy);color:var(--paper)}
+@media print{
+ body::after{font-size:330px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ :root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#000;--line:#777;--navy:#34487e;--red:#a12c3a;--green:#356f31;--band:#f6e2da}
+ @page{size:A4 portrait;margin:8mm}
+ body{font-size:9.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .noprint{display:none}main{padding:0;max-width:none}section{border:0;padding:0}
+ .cols{grid-template-columns:1fr 1fr}td,th{padding:1px 3px}h1{font-size:18px;margin:0 0 8px}.mois{margin-bottom:7px}
+}
+/* Adaptation aux écrans (sans effet sur l’impression) */
+@media screen{
+ html{-webkit-text-size-adjust:100%}
+ body{overflow-wrap:anywhere;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+ .wrap{-webkit-overflow-scrolling:touch}
+ #bilan table{font-size:13px}#bilan th,#bilan td{overflow-wrap:normal}
+ #bilan tr>:first-child{position:sticky;left:0;background:var(--paper);min-width:150px}
+}
+@media screen and (min-width:1400px){body{font-size:17px}main{max-width:1250px}}
+@media screen and (max-width:700px){
+ body{font-size:15px}main{padding:8px}
+ input,select,button{font-size:16px;min-height:42px}
+ input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}
+ nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;position:sticky;top:0;z-index:10;background:var(--bg);padding:6px 0}
+ nav button{flex:0 0 auto}
+ .bar>label,.bar>input,.bar>select{flex:1 1 100%}
+ .bar>label input:not([type=checkbox]){display:block;width:100%}
+ .bar>button{flex:1 1 140px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ #prog table{table-layout:fixed}#prog th:first-child,.d{width:54px}
+ #prog td select{display:block;width:100%;appearance:auto;border:1px solid var(--line);margin:2px 0;text-overflow:ellipsis}
+ .wrap thead{display:none}
+ #base,#base td{display:block;border:0;padding:0}
+ #base tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px}
+ #base td:nth-child(2){flex:1 1 calc(100% - 40px);min-width:0}#base input[data-c=nom]{width:100%}
+ #base td:nth-child(4)::before{content:"Passages : "}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Programme du déroulement de l’accueil</h1>
+<nav class="noprint" id="nav"></nav>
+<section id="dash" class="noprint"></section>
+<section id="absences" class="noprint"><b>Absences (indisponibilités)</b>
+ <p class="bar"><select id="ab_id" aria-label="Frère absent"></select>
+ <label>du <input type="date" id="ab_du"></label><label>au <input type="date" id="ab_au"></label>
+ <button id="ab_add">Enregistrer l’absence</button></p><div id="ab_liste"></div></section>
+<section id="donnees" class="noprint"><b>Données</b><p class="bar" id="outils"><button id="csv">Exporter vers Excel (.csv)</button><button id="raz">Réinitialiser la plateforme</button></p></section>
+<div id="entete" style="text-align:center;margin-bottom:10px"></div>
+<details class="noprint" open><summary>Informations du programme</summary>
+ <p class="bar">
+  <label>Assemblée <input id="i_asm"></label>
+  <label>Horaire du jeudi <input id="i_hj" placeholder="à renseigner"></label>
+  <label>Horaire du samedi <input id="i_hs" placeholder="à renseigner"></label>
+  <label>Responsable de l’accueil <input id="i_resp" placeholder="à renseigner"></label>
+  <label>Contact <input id="i_tel" placeholder="à renseigner"></label>
+  <label>Consignes <input id="i_note" size="45" placeholder="à renseigner"></label>
+ </p>
+</details>
+
+<section class="noprint">
+ <div class="bar">
+  <label>Du <input type="month" id="de" value="2027-01"></label>
+  <label>au <input type="month" id="a" value="2027-12"></label>
+  <label><input type="checkbox" class="jr" value="4" checked> Jeudi</label>
+  <label><input type="checkbox" class="jr" value="6" checked> Samedi</label>
+  <label><input type="checkbox" id="mix" checked> Privilégier un Ancien par binôme</label>
+ </div>
+ <p class="bar">
+  <button class="go" id="gen">Générer le programme</button>
+  <button id="voir">Afficher la période</button>
+  <button id="imp">Imprimer / PDF</button>
+  <button class="go" id="tex">Télécharger en LaTeX (.tex)</button>
+  <button id="cop">Copier le code LaTeX</button>
+  <button class="go" id="apercu">Aperçu PDF du LaTeX (Overleaf, Internet requis)</button>
+  <button id="exp">Sauvegarder les données</button>
+  <label>Restaurer <input type="file" id="fic" accept=".json"></label>
+ </p>
+ <div id="msg" role="status"></div>
+ <textarea id="code" rows="10" hidden style="width:100%;font:12px monospace;color:var(--ink);background:var(--paper)" aria-label="Code LaTeX"></textarea>
+</section>
+
+<details class="noprint" open>
+ <summary>Base de données des frères (<span id="nb"></span>)</summary>
+ <p class="bar">
+  <input id="nom" placeholder="NOM Prénoms">
+  <select id="role"><option>Ancien</option><option>Assistant</option><option>Autre</option></select>
+  <button id="add">Ajouter</button>
+  <input id="q" placeholder="Rechercher">
+ </p>
+ <p>Seuls les frères cochés sont programmés. Après un ajout ou une suppression, cliquez de nouveau sur « Générer le programme ».</p>
+ <div class="wrap"><table><thead><tr><th>Accueil</th><th>Nom et Prénoms</th><th>Qualité</th><th>Passages sur la période</th><th></th></tr></thead><tbody id="base"></tbody></table></div>
+</details>
+
+<section id="prog"></section>
+<div id="pied" style="margin-bottom:12px"></div>
+<section class="noprint"><b>Répartition par mois</b><p id="eq" role="status"></p><button class="go" id="reeq">Rééquilibrer la période</button><div class="wrap" id="bilan"></div></section>
+</main>
+<script>
+const ANC=['ADANLETE ADJANOH Assiongbon Gérard','ASSIGUIRE Jonathan','BOMBOMA Patrice','HOGNAGLO Kokou Jean','KAYIMBA Damob Sakora','KOMBATE Talbounte Yénam Hervé','KPADEY Komlan Laurent','LABODJA Tchapo','LALADEWA Bright Amana','LARE Bomkignon','LORIA Emmanuel','MEREZA Badawassou Serge','SAMBIANI Yendoutchen Issifou','SEDO Kodjovi Senana Jean','SEDO Kouamivi Médard','WOLTER Laurent','WOURO Alouadjou Matthieu','YAOUVI Komi'];
+const ASS=['AFAKALEBA Ayira','DANMITOTE Jonas','DZOBE Komi Léopold','HOGNAGLO Obed','KONDI Kpanté Daniel','MESSOHOU Bienvenu','SIMWAÏ Bawou-mondom','SOFON Dosse Serge','TOUGLO Ulrich Koffi Dzigbodi'];
+const NOMS=[...ANC,...ASS,'DJAFALO John','YAKANOU Godwin'];
+const ACTIFS=[0,3,6,7,11,14,15,16,17,18,20,21,22,23,24,25,27,28];
+// Programme affiché d'août à décembre 2026 : mois:jour.frère.frère
+const HIST='8:1.17.24,6.3.27,8.7.18,13.16.20,15.14.27,20.0.3,22.11.21,27.6.25,29.3.28;9:3.15.23,5.11.21,10.11.25,12.16.25,17.17.24,19.6.18,24.7.20,26.15.24;10:1.3.20,3.0.28,8.11.27,10.3.27,15.17.28,17.11.18,22.6.22,24.14.24,29.7.21,31.15.20;11:5.16.23,7.15.28,12.7.25,14.11.27,19.3.24,21.16.25,26.0.21,28.0.22;12:3.7.23,5.11.25,10.14.21,12.0.28,17.3.27,19.16.21,24.6.20,26.3.24,31.17.22';
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0');
+
+function defaut(){
+ const D={freres:NOMS.map((n,i)=>({id:i,nom:n,role:i<18?'Ancien':i<27?'Assistant':'Autre',actif:ACTIFS.includes(i)})),prog:{}};
+ HIST.split(';').forEach(bloc=>{const[m,l]=bloc.split(':');l.split(',').forEach(x=>{const[j,a,b]=x.split('.').map(Number);D.prog['2026-'+p2(m)+'-'+p2(j)]=[a,b];});});
+ return D;
+}
+let D=defaut();
+try{const s=JSON.parse(localStorage.getItem('accueil'));if(s&&s.freres&&s.prog)D=s;}catch(e){}
+const save=()=>{try{localStorage.setItem('accueil',JSON.stringify(D));}catch(e){}};
+
+function dates(){
+ const jours=[...document.querySelectorAll('.jr:checked')].map(e=>+e.value),out=[];
+ if(!$('de').value||!$('a').value)return out;
+ const d=new Date($('de').value+'-01T12:00'),f=new Date($('a').value+'-01T12:00');
+ f.setMonth(f.getMonth()+1);
+ for(;d<f&&out.length<400;d.setDate(d.getDate()+1))
+  if(jours.includes(d.getDay()))out.push(d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()));
+ return out;
+}
+
+// Équité : le moins programmé d'abord, puis celui qui attend depuis le plus longtemps
+function generer(){
+ const liste=dates(),actifs=D.freres.filter(f=>f.actif);
+ if(!liste.length){$('msg').textContent='Choisissez une période valide et au moins un jour.';return;}
+ if(actifs.length<2){$('msg').textContent='Cochez au moins deux frères dans la base.';return;}
+ const nb={},der={};actifs.forEach(f=>{nb[f.id]=0;der[f.id]=0;});
+ Object.keys(D.prog).filter(k=>k<liste[0]).sort().forEach(k=>D.prog[k].forEach(i=>{if(i in der)der[i]=Date.parse(k);}));
+ const duos={},mois={},jour={},avant={},credit={};let manque=0;
+ Object.keys(D.prog).filter(k=>k<liste[0]).forEach(k=>D.prog[k].forEach(i=>avant[i]=(avant[i]||0)+1));
+ liste.forEach(k=>{
+  const t=Date.parse(k);
+  // Le total passe toujours en premier : l'écart entre deux frères reste d'au plus 1
+  const dispo=actifs.filter(f=>!absent(f.id,k));
+  actifs.forEach(f=>{if(!dispo.includes(f))credit[f.id]=(credit[f.id]||0)+2/actifs.length;});
+  if(dispo.length<2){delete D.prog[k];manque++;return;}
+  const m=k.slice(0,7),jr=new Date(k+'T12:00').getDay();
+  const tri=(c,av)=>c.map(f=>[f,[Math.floor(nb[f.id]+(credit[f.id]||0)),
+    av&&$('mix').checked&&av.role!=='Ancien'&&f.role!=='Ancien'?1:0,
+    mois[m+f.id]||0, t-der[f.id]<=7*864e5?1:0,
+    jour[jr+'-'+f.id]||0, av?duos[[av.id,f.id].sort()]||0:0, avant[f.id]||0, der[f.id], Math.random()]])
+   .sort((x,y)=>{for(let i=0;i<x[1].length;i++)if(x[1][i]!==y[1][i])return x[1][i]-y[1][i];return 0;})[0][0];
+  const un=tri(dispo),deux=tri(dispo.filter(f=>f!==un),un);
+  [un,deux].forEach(f=>{mois[m+f.id]=(mois[m+f.id]||0)+1;jour[jr+'-'+f.id]=(jour[jr+'-'+f.id]||0)+1;});
+  [un,deux].forEach(f=>{nb[f.id]++;der[f.id]=t;});
+  duos[[un.id,deux.id].sort()]=(duos[[un.id,deux.id].sort()]||0)+1;
+  D.prog[k]=[un.id,deux.id];
+ });
+ save();afficher();
+ $('msg').textContent=liste.length+' dates demandées'+(manque?' ('+manque+' sans binôme disponible)':'')+'. Vous pouvez changer un nom directement dans le tableau.';
+}
+
+function menu(k,p){
+ return '<select data-k="'+k+'" data-p="'+p+'" aria-label="Frère"><option value="-1">—</option>'+
+  D.freres.map(f=>'<option value="'+f.id+'"'+(D.prog[k][p]===f.id?' selected':'')+'>'+esc(f.nom)+'</option>').join('')+'</select>';
+}
+function table(l){
+ return '<table><thead><tr><th>Date</th><th>Nom et Prénoms</th></tr></thead><tbody>'+l.map(k=>'<tr><td class="d">'+k.slice(8)+'/'+k.slice(5,7)+'</td><td>'+menu(k,0)+' &amp; '+menu(k,1)+'</td></tr>').join('')+'</tbody></table>';
+}
+function afficher(){
+ const de=$('de').value,a=$('a').value,mois={};
+ Object.keys(D.prog).filter(k=>k.slice(0,7)>=de&&k.slice(0,7)<=a).sort().forEach(k=>(mois[k.slice(0,7)]??=[]).push(k));
+ $('prog').innerHTML=Object.entries(mois).map(([m,l])=>{
+  const sam=l.filter(k=>new Date(k+'T12:00').getDay()===6),autres=l.filter(k=>!sam.includes(k));
+  return '<div class="mois"><table><caption>'+MOIS[+m.slice(5)-1]+' '+m.slice(0,4)+'</caption></table><div class="cols">'+[autres,sam].filter(x=>x.length).map(table).join('')+'</div></div>';
+ }).join('')||'<p>Aucun programme sur cette période. Cliquez sur « Générer le programme ».</p>';
+ base();
+}
+function stats(){
+ const de=$('de').value,a=$('a').value,ms=[],n={};
+ Object.keys(D.prog).filter(k=>k.slice(0,7)>=de&&k.slice(0,7)<=a).sort().forEach(k=>{
+  const m=k.slice(0,7);if(!ms.includes(m))ms.push(m);
+  D.prog[k].forEach(i=>{n[i]??={t:0};n[i][m]=(n[i][m]||0)+1;n[i].t++;});
+ });
+ const l=D.freres.filter(f=>f.actif||n[f.id]).map(f=>({f,n:n[f.id]||{t:0}}));
+ return {ms,l};
+}
+function bilan(){
+ const {ms,l}=stats(),t=l.filter(x=>x.f.actif).map(x=>x.n.t);
+ let msg='';
+ if(ms.length&&t.length){
+  const min=Math.min(...t),max=Math.max(...t),hors=l.some(x=>!x.f.actif&&x.n.t);
+  const detail=[...new Set(t)].sort((x,y)=>y-x).map(v=>t.filter(y=>y===v).length+' frère(s) × '+v).join(', ');
+  const ok=max-min<=1&&!hors;
+  msg=(ok?'✅ Répartition équitable sur la période : ':'⚠️ Répartition non équitable : ')+detail+' passage(s).'+(ok?'':((D.abs||[]).length?' Les absences enregistrées peuvent expliquer l’écart.':' Cliquez sur « Rééquilibrer la période ».'));
+ }
+ $('eq').textContent=msg;
+ $('bilan').innerHTML='<table><tr><th>Frère</th>'+ms.map(m=>'<th>'+m.slice(5)+'/'+m.slice(2,4)+'</th>').join('')+'<th>Total</th></tr>'+l.map(x=>'<tr><td>'+esc(x.f.nom)+'</td>'+ms.map(m=>'<td>'+(x.n[m]||0)+'</td>').join('')+'<td><b>'+x.n.t+'</b></td></tr>').join('')+'</table>';
+}
+
+const tx=s=>String(s).replace(/[\\&%$#_{}~^]/g,c=>c==='\\'?String.raw`\textbackslash{}`:c==='~'?String.raw`\textasciitilde{}`:c==='^'?String.raw`\textasciicircum{}`:'\\'+c);
+function latex(){
+ const I=infos(),{ms,l}=stats(),de=$('de').value,a=$('a').value,R=String.raw;
+ const nom=i=>{const f=D.freres.find(x=>x.id===i);return f?tx(f.nom):'---';};
+ const titre=m=>MOIS[+m.slice(5)-1]+' '+m.slice(0,4);
+ const blocs=ms.map(m=>{
+  const ks=Object.keys(D.prog).filter(k=>k.startsWith(m)&&m>=de&&m<=a).sort();
+  const lignes=sam=>ks.filter(k=>(new Date(k+'T12:00').getDay()===6)===sam)
+   .map(k=>R`  \ligne{${k.slice(8)}/${k.slice(5,7)}}{${nom(D.prog[k][0])}}{${nom(D.prog[k][1])}}`).join('\n');
+  return R`\mois{${titre(m).toUpperCase()}}{%`+'\n'+lignes(false)+'\n}{%\n'+lignes(true)+'\n}';
+ }).map((b,n)=>(n&&n%4===0?String.raw`\clearpage`+'\n':'')+b).join('\n\n');
+ const bilan=R`\begin{tabular}{|l|*{${ms.length}}{c|}c|}
+\hline
+\rowcolor{bande}\textbf{Frère} & `+ms.map(m=>MOIS[+m.slice(5)-1].slice(0,4)+'.').join(' & ')+R` & \textbf{Total}\\ \hline
+`+l.map(x=>[tx(x.f.nom),...ms.map(m=>x.n[m]||0),R`\textbf{${x.n.t}}`].join(' & ')+R` \\ \hline`).join('\n')+'\n'+R`\end{tabular}`;
+ return R`% Programme de l'accueil : compiler deux fois avec pdfLaTeX
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,array,graphicx,eso-pic,fancyhdr,lastpage}
+\usepackage[table]{xcolor}
+\usepackage[margin=10mm,bottom=15mm,footskip=8mm]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- Réglages modifiables ----------
+\definecolor{bande}{HTML}{F6E2DA}
+\definecolor{rouge}{HTML}{A12C3A}
+\definecolor{bleu}{HTML}{34487E}
+\newcommand{\assemblee}{${tx(I.asm)}}
+\newcommand{\filigrane}{JW}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parindent}{0pt}
+
+% ---------- Filigrane et pied de page ----------
+\AddToShipoutPictureBG{\AtPageCenter{\makebox[0pt]{\rotatebox[origin=c]{30}{%
+  \color{black!10}\fontsize{220}{240}\selectfont\bfseries\filigrane}}}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Assemblée de \assemblee}
+\fancyfoot[C]{\footnotesize Édité le ${I.date}}
+\fancyfoot[R]{\footnotesize Page \thepage/\pageref{LastPage}}
+
+% ---------- Mise en forme des mois ----------
+% \ligne{date}{premier frère}{second frère}
+\newcommand{\ligne}[3]{#1 & #2 \,\&\, #3 \\ \hline}
+\newenvironment{jours}{%
+  \begin{tabular}{|c|p{\dimexpr\linewidth-12mm-4\tabcolsep-3\arrayrulewidth}|}
+  \hline
+  \rowcolor{bande}\makebox[12mm]{\bfseries Date} & \bfseries Nom et Prénoms \\ \hline
+}{\end{tabular}}
+% \mois{titre}{lignes du jeudi}{lignes du samedi}
+\newcommand{\mois}[3]{%
+  \begin{minipage}{\linewidth}
+    {\color{bleu}\bfseries #1}\par\nointerlineskip\vspace{1mm}
+    {\color{rouge}\hrule height 1pt}\vspace{1.5mm}
+    \begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+      \begin{jours}
+#2
+      \end{jours}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+      \begin{jours}
+#3
+      \end{jours}
+    \end{minipage}
+  \end{minipage}\par\vspace{4mm}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{bleu} PROGRAMME DU DÉROULEMENT DE L'ACCUEIL}\par\medskip
+  {\large\bfseries Assemblée de \assemblee}\par\smallskip
+  ${titre(ms[0])} -- ${titre(ms[ms.length-1])}${I.h?R`\quad\textbullet\quad `+tx(I.h):''}
+\end{center}
+\footnotesize
+
+`+blocs+'\n\n'+(I.note?R`\textbf{Consignes :} ${tx(I.note)}\par\medskip`+'\n':'')+(I.resp?R`\hfill\begin{minipage}{70mm}\centering Responsable de l'accueil\par\vspace{14mm}\textbf{${tx(I.resp)}}\par ${tx(I.tel)}\end{minipage}\par`+'\n':'')+R`
+\clearpage
+\begin{center}
+  {\large\bfseries\color{bleu} Répartition des passages par mois}\par\medskip
+  \footnotesize
+`+bilan+R`
+\end{center}
+\end{document}
+`;
+}
+function pret(){if(stats().ms.length)return true;$('msg').textContent='Générez d’abord le programme de la période.';return false;}
+$('tex').onclick=()=>{
+ if(!pret())return;
+ const l=document.createElement('a');
+ l.href=URL.createObjectURL(new Blob([latex()],{type:'text/x-tex'}));
+ l.download='programme_accueil.tex';l.click();
+};
+$('cop').onclick=async()=>{
+ if(!pret())return;
+ const z=$('code');z.value=latex();z.hidden=false;
+ try{await navigator.clipboard.writeText(z.value);$('msg').textContent='Code LaTeX copié.';}
+ catch(e){z.select();$('msg').textContent='Sélectionnez puis copiez le code affiché.';}
+};
+// Les champs vides ne sont pas imprimés
+const INFOS=['asm','hj','hs','resp','tel','note'];
+function infos(){
+ const I=D.info??={asm:'KARA Est'},v=k=>(I[k]||'').trim();
+ const h=[v('hj')&&'Jeudi : '+v('hj'),v('hs')&&'Samedi : '+v('hs')].filter(Boolean).join('  |  ');
+ return {asm:v('asm'),h,note:v('note'),resp:v('resp'),tel:v('tel'),date:new Date().toLocaleDateString('fr-FR')};
+}
+function entete(){
+ const x=infos();
+ $('entete').innerHTML=(x.asm?'<b>Assemblée de '+esc(x.asm)+'</b><br>':'')+esc(x.h);
+ $('pied').innerHTML=(x.note?'<p><b>Consignes :</b> '+esc(x.note)+'</p>':'')+(x.resp?'<p>Responsable de l’accueil : <b>'+esc(x.resp)+'</b> '+esc(x.tel)+'</p>':'')+'<small>Édité le '+x.date+'</small>';
+}
+INFOS.forEach(k=>{
+ D.info??={asm:'KARA Est'};$('i_'+k).value=D.info[k]||'';
+ $('i_'+k).oninput=e=>{D.info[k]=e.target.value;save();entete();};
+});
+entete();
+// Overleaf compile le code et affiche le PDF
+$('apercu').onclick=()=>{
+ if(!pret())return;
+ const f=document.createElement('form'),z=document.createElement('textarea');
+ f.action='https://www.overleaf.com/docs';f.method='post';f.target='_blank';
+ z.name='snip';z.value=latex();f.appendChild(z);f.hidden=true;
+ document.body.appendChild(f);f.submit();f.remove();
+};
+const absent=(id,k)=>(D.abs||[]).some(x=>x.id===id&&k>=x.du&&k<=x.au);
+const fr=k=>k.split('-').reverse().join('/');
+const qui=i=>D.freres.find(f=>f.id===i)?.nom||'—';
+const auj=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
+function tableau(){
+ const proch=Object.keys(D.prog).filter(k=>k>=auj()).sort().slice(0,6);
+ $('dash').innerHTML='<b>Prochains accueils</b><p>'+D.freres.filter(f=>f.actif).length+' frères disponibles sur '+D.freres.length+'.</p><div class="wrap"><table>'+(proch.map(k=>'<tr><td>'+fr(k)+'</td><td>'+D.prog[k].map(i=>esc(qui(i))+(absent(i,k)?' ⚠️ absent':'')).join(' &amp; ')+'</td></tr>').join('')||'<tr><td>Aucune date à venir : générez un programme.</td></tr>')+'</table></div>'+(proch.length?'<p><button id="rappel">Copier le rappel du prochain accueil</button> <span id="rap" role="status"></span></p>':'');
+ if(proch.length)$('rappel').onclick=async()=>{
+  const k=proch[0],t='Rappel – Accueil du '+fr(k)+' : '+D.prog[k].map(qui).join(' & ')+'. Merci.';
+  try{await navigator.clipboard.writeText(t);$('rap').textContent='Rappel copié.';}catch(e){$('rap').textContent=t;}
+ };
+}
+function absences(){
+ $('ab_id').innerHTML=D.freres.map(f=>'<option value="'+f.id+'">'+esc(f.nom)+'</option>').join('');
+ $('ab_liste').innerHTML=(D.abs||[]).map((x,n)=>'<p>'+esc(qui(x.id))+' : du '+fr(x.du)+' au '+fr(x.au)+' <button data-n="'+n+'">Retirer</button></p>').join('')||'<p>Aucune absence enregistrée.</p>';
+}
+function base(){
+ bilan();tableau();absences();
+ const q=$('q').value.toLowerCase(),de=$('de').value,a=$('a').value,n={};
+ Object.entries(D.prog).forEach(([k,v])=>{if(k.slice(0,7)>=de&&k.slice(0,7)<=a)v.forEach(i=>n[i]=(n[i]||0)+1);});
+ $('nb').textContent=D.freres.length;
+ $('base').innerHTML=D.freres.filter(f=>f.nom.toLowerCase().includes(q)).map(f=>'<tr data-id="'+f.id+'"><td><input type="checkbox" data-c="actif"'+(f.actif?' checked':'')+'></td><td><input data-c="nom" value="'+esc(f.nom)+'" size="32"></td><td><select data-c="role">'+['Ancien','Assistant','Autre'].map(r=>'<option'+(r===f.role?' selected':'')+'>'+r+'</option>').join('')+'</select></td><td>'+(n[f.id]||0)+'</td><td><button data-del>Supprimer</button></td></tr>').join('');
+}
+
+$('gen').onclick=generer;
+$('reeq').onclick=generer;
+$('de').addEventListener('change',afficher);$('a').addEventListener('change',afficher);
+$('voir').onclick=afficher;
+$('imp').onclick=()=>print();
+$('q').oninput=base;
+$('prog').onchange=e=>{const s=e.target.dataset;D.prog[s.k][+s.p]=+e.target.value;save();base();};
+$('base').onchange=e=>{const f=D.freres.find(x=>x.id==e.target.closest('tr').dataset.id),c=e.target.dataset.c;f[c]=c==='actif'?e.target.checked:e.target.value;save();afficher();};
+$('base').onclick=e=>{
+ if(!e.target.matches('[data-del]'))return;
+ const b=e.target;
+ if(b.textContent!=='Confirmer'){b.textContent='Confirmer';return;}
+ const id=+b.closest('tr').dataset.id;
+ D.freres=D.freres.filter(f=>f.id!==id);save();afficher();
+};
+$('add').onclick=()=>{
+ const nom=$('nom').value.trim();if(!nom)return;
+ D.freres.push({id:Date.now(),nom,role:$('role').value,actif:true});$('nom').value='';save();afficher();
+};
+$('exp').onclick=()=>{
+ const l=document.createElement('a');
+ l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));
+ l.download='accueil_donnees.json';l.click();
+};
+$('fic').onchange=async e=>{
+ try{const s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.freres)||!s.prog)throw 0;D=s;D.info??={asm:'KARA Est'};INFOS.forEach(k=>$('i_'+k).value=D.info[k]||'');save();entete();afficher();$('msg').textContent='Données restaurées.';}
+ catch(x){$('msg').textContent='Ce fichier n’est pas une sauvegarde valide.';}
+};
+$('ab_add').onclick=()=>{
+ const du=$('ab_du').value,au=$('ab_au').value||du;
+ if(!du||au<du)return;
+ (D.abs??=[]).push({id:+$('ab_id').value,du,au});save();base();
+};
+$('ab_liste').onclick=e=>{if(e.target.dataset.n!=null){D.abs.splice(+e.target.dataset.n,1);save();base();}};
+$('csv').onclick=()=>{
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const t=['Date;Frère 1;Frère 2',...Object.keys(D.prog).sort().map(k=>[fr(k),...D.prog[k].map(qui)].map(q).join(';'))].join('\r\n');
+ const l=document.createElement('a');
+ l.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));l.download='programme_accueil.csv';l.click();
+};
+$('raz').onclick=e=>{
+ if(e.target.textContent!=='Confirmer la réinitialisation'){e.target.textContent='Confirmer la réinitialisation';return;}
+ D=defaut();save();location.reload();
+};
+const ONGLETS={'Tableau de bord':['#dash'],'Frères':['#base','#absences'],'Programme':['#gen','#entete','#prog','#pied'],'Répartition':['#bilan'],'Paramètres':['#i_asm','#donnees']};
+const bloc=q=>{const e=document.querySelector(q);return ['#base','#gen','#i_asm','#bilan'].includes(q)?e.closest('section,details'):e;};
+function onglet(nom){
+ Object.entries(ONGLETS).forEach(([n,l])=>l.forEach(q=>bloc(q).classList.toggle('off',n!==nom)));
+ $('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===nom));
+}
+$('outils').append($('exp'),$('fic').parentElement);
+Object.keys(ONGLETS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>onglet(n);$('nav').appendChild(b);});
+onglet('Tableau de bord');
+// Au premier affichage : les 12 mois de 2027
+afficher();
+if(!stats().ms.length)generer();
+</script>
+</body>
+</html>
